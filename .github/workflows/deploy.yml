@@ -1,0 +1,33 @@
+name: iOS Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: "Select deployment target"
+        required: true
+        default: "upload"
+        type: choice
+        options:
+          - upload    # → TestFlight
+          - release   # → App Store Review
+
+jobs:
+  deploy:
+    runs-on: self-hosted  # Your own Mac as CI runner
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Fastlane
+        env:
+          APP_STORE_KEY_ID:      ${{ secrets.APP_STORE_KEY_ID }}
+          APP_STORE_ISSUER_ID:   ${{ secrets.APP_STORE_ISSUER_ID }}
+          APP_STORE_KEY_CONTENT: ${{ secrets.APP_STORE_KEY_CONTENT }}
+          APP_IDENTIFIER:        ${{ secrets.APP_IDENTIFIER }}
+          APPLE_ID:              ${{ secrets.APPLE_ID }}
+          TEAM_ID:               ${{ secrets.TEAM_ID }}
+          PROJECT_NAME:          ${{ secrets.PROJECT_NAME }}
+          SCHEME_NAME:           ${{ secrets.SCHEME_NAME }}
+        run: fastlane ${{ github.event.inputs.lane }}

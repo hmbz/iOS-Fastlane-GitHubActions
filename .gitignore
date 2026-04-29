@@ -1,0 +1,24 @@
+# Sensitive
+.env
+*.p8
+*.p12
+*.mobileprovision
+
+# Build output
+build/
+*.ipa
+*.dSYM.zip
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+
+# Xcode
+*.xcworkspace
+DerivedData/
+*.xcuserstate
+
+# macOS
+.DS_Store
